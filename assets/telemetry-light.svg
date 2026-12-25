@@ -27,7 +27,7 @@
   </defs>
 
   <text x="2" y="15" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#54607C">LIVE TELEMETRY · AUTO-SYNCED VIA GITHUB ACTIONS</text>
-  <text x="878" y="15" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" style="font-variant-numeric:tabular-nums" fill="#54607C">2026-12-25 03:07 UTC</text>
+  <text x="878" y="15" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" style="font-variant-numeric:tabular-nums" fill="#54607C">2026-12-25 03:08 UTC</text>
 
   <g filter="url(#cardShadow)">
     <g clip-path="url(#cardClip)">
