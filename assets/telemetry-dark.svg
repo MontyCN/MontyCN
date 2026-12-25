@@ -12,7 +12,7 @@
   </defs>
 
   <text x="2" y="15" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#94A6CF">LIVE TELEMETRY · AUTO-SYNCED VIA GITHUB ACTIONS</text>
-  <text x="878" y="15" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" style="font-variant-numeric:tabular-nums" fill="#94A6CF">2026-12-25 02:53 UTC</text>
+  <text x="878" y="15" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" style="font-variant-numeric:tabular-nums" fill="#94A6CF">2026-12-25 02:55 UTC</text>
 
   <rect x="1" y="26" width="878" height="220" rx="16" fill="#0F1629" stroke="#26355C" stroke-width="1.2"/>
   <line x1="18" y1="27" x2="862" y2="27" stroke="url(#topSpec)" stroke-width="1"/>
