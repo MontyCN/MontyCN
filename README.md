@@ -38,12 +38,12 @@
   <sub>
     <a href="https://mtproject.cn">mtproject.cn</a>
     &nbsp;·&nbsp;
+    <a href="https://github.com/jetda-tech">Jetda Tech (@jetda-tech)</a>
+    &nbsp;·&nbsp;
     <a href="https://github.com/pulls?q=is%3Apr+author%3AMontyCN+is%3Amerged+is%3Apublic">Public Merged PRs</a>
     &nbsp;·&nbsp;
     <a href="https://github.com/MontyCN?tab=repositories">Repositories</a>
     &nbsp;·&nbsp;
-    <strong>Alkaid (摇光)</strong> &amp; <strong>Alkaid UI (摇光 UI)</strong> open-sourcing soon
-    &nbsp;·&nbsp;
-    Zero third-party widgets · Daily GitHub Actions telemetry
+    Zero third-party widgets · Daily Actions telemetry
   </sub>
 </p>
