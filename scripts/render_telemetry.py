@@ -21,45 +21,47 @@ FONT_MONO = "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Me
 
 THEMES = {
     "dark": {
-        "card_bg": "#0E1426",
-        "tile_bg": "#151E37",
-        "row_bg": "#11192F",
-        "border": "#243154",
-        "border_soft": "#1C2744",
-        "text": "#F1F5FF",
-        "text_sub": "#A8B6D8",
-        "text_muted": "#6F80AA",
-        "accent": "#8B7CF6",
-        "badge_bg": "#211C42",
-        "badge_border": "#5D4CE0",
-        "badge_text": "#C9BFFF",
+        "card_bg": "#0F1629",
+        "tile_bg": "#182341",
+        "row_bg": "#131C35",
+        "border": "#26355C",
+        "border_soft": "#1F2C4E",
+        "text": "#F4F7FF",
+        "text_sub": "#C2CFEB",
+        "text_muted": "#94A6CF",
+        "accent": "#9A8CFF",
+        "badge_bg": "#241E4A",
+        "badge_border": "#6B5AE8",
+        "badge_text": "#D7CEFF",
+        "spec_op": "0.18",
         "stack": [
-            ("Java 25", 40, "#6E6BF5"),
-            ("TypeScript", 26, "#4FA8FF"),
-            ("Python", 17, "#A78BFA"),
-            ("Rust", 10, "#F2B84B"),
-            ("C# / Unity", 7, "#E06C75"),
+            ("Java 25", 40, "#7572FA"),
+            ("TypeScript", 26, "#5EB2FF"),
+            ("Python", 17, "#B197FC"),
+            ("Rust", 10, "#F4BE58"),
+            ("C# / Unity", 7, "#E57881"),
         ],
     },
     "light": {
         "card_bg": "#FAF8F4",
         "tile_bg": "#EFE9DC",
         "row_bg": "#F4EFE4",
-        "border": "#DDD4C3",
-        "border_soft": "#E7E0D2",
+        "border": "#D9CFBD",
+        "border_soft": "#E4DCCD",
         "text": "#162447",
-        "text_sub": "#435274",
-        "text_muted": "#727E99",
-        "accent": "#284B9E",
-        "badge_bg": "#F7E7E4",
-        "badge_border": "#D4887D",
-        "badge_text": "#A6382B",
+        "text_sub": "#324163",
+        "text_muted": "#54607C",
+        "accent": "#244799",
+        "badge_bg": "#F7E6E3",
+        "badge_border": "#CF8075",
+        "badge_text": "#9C3226",
+        "spec_op": "0.65",
         "stack": [
-            ("Java 25", 40, "#284B9E"),
+            ("Java 25", 40, "#244799"),
             ("TypeScript", 26, "#4670CC"),
             ("Python", 17, "#6C56B5"),
-            ("Rust", 10, "#B87D1E"),
-            ("C# / Unity", 7, "#B84336"),
+            ("Rust", 10, "#9C6710"),
+            ("C# / Unity", 7, "#B23E31"),
         ],
     },
 }
@@ -144,7 +146,7 @@ def render_telemetry(mode: str, m: dict) -> str:
         kpi_svg.append(
             f'<rect x="{kx}" y="42" width="{kw}" height="48" rx="9" fill="{t["tile_bg"]}" stroke="{t["border_soft"]}" stroke-width="1"/>'
             f'<text x="{kx + 14}" y="59" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.9" fill="{t["text_muted"]}">{escape(label)}</text>'
-            f'<text x="{kx + 14}" y="79" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{t["text"]}">{escape(val)}</text>'
+            f'<text x="{kx + 14}" y="79" font-family="{FONT_SANS}" font-size="14" font-weight="700" style="font-variant-numeric:tabular-nums" fill="{t["text"]}">{escape(val)}</text>'
         )
 
     # Segmented spectrum bar (total width = 838 from x=20 to x=858)
@@ -170,7 +172,7 @@ def render_telemetry(mode: str, m: dict) -> str:
     for idx, pr in enumerate(prs[:3]):
         ry = 144 + idx * 27
         repo_tag = f"{pr['repo']}#{pr['number']}"
-        short_title = truncate_display(pr["title"], 74.0)
+        short_title = truncate_display(pr["title"], 78.0)
         pr_rows.append(
             f'<rect x="20" y="{ry}" width="838" height="23" rx="6" fill="{t["row_bg"]}" stroke="{t["border_soft"]}" stroke-width="0.9"/>'
             f'<rect x="28" y="{ry + 4}" width="50" height="15" rx="4" fill="{t["badge_bg"]}" stroke="{t["badge_border"]}" stroke-width="0.8"/>'
@@ -184,12 +186,19 @@ def render_telemetry(mode: str, m: dict) -> str:
     <clipPath id="barClip">
       <rect x="20" y="102" width="838" height="8" rx="4"/>
     </clipPath>
+    <linearGradient id="topSpec" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="{t["spec_op"]}"/>
+      <stop offset="78%" stop-color="#FFFFFF" stop-opacity="{t["spec_op"]}"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
   <text x="2" y="15" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="{t["text_muted"]}">LIVE TELEMETRY · AUTO-SYNCED VIA GITHUB ACTIONS</text>
-  <text x="878" y="15" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t["text_muted"]}">{escape(m["synced"])}</text>
+  <text x="878" y="15" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" style="font-variant-numeric:tabular-nums" fill="{t["text_muted"]}">{escape(m["synced"])}</text>
 
   <rect x="1" y="26" width="878" height="220" rx="16" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <line x1="18" y1="27" x2="862" y2="27" stroke="url(#topSpec)" stroke-width="1"/>
 
   {"".join(kpi_svg)}
 

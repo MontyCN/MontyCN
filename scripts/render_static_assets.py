@@ -21,68 +21,91 @@ THEMES = {
     "dark": {
         "bg_a": "#0B1020",
         "bg_b": "#131A30",
-        "card_bg": "#0E1426",
-        "card_bg_2": "#121A31",
-        "tile_bg": "#17203B",
-        "border": "#243154",
-        "border_soft": "#1C2744",
-        "grid": "#4F649B",
-        "text": "#F1F5FF",
-        "text_sub": "#A8B6D8",
-        "text_muted": "#6F80AA",
-        "accent": "#8B7CF6",
-        "accent_2": "#4FA8FF",
-        "accent_gold": "#F2B84B",
-        "accent_rose": "#E06C75",
-        "pill_bg": "#192241",
-        "pill_border": "#2E3E6B",
-        "pill_text": "#C8D5F8",
-        "badge_bg": "#211C42",
-        "badge_border": "#5D4CE0",
-        "badge_text": "#C9BFFF",
-        "term_bg": "#090D1A",
-        "term_border": "#253358",
-        "term_prompt": "#8B7CF6",
-        "term_text": "#C9D7F7",
-        "term_flag": "#F2B84B",
-        "orbit": "#5B6AA8",
-        "ring_a": "#8B7CF6",
-        "ring_b": "#4FA8FF",
-        "ring_c": "#F2B84B",
+        "card_bg": "#0F1629",
+        "card_bg_2": "#131C34",
+        "tile_bg": "#182341",
+        "border": "#26355C",
+        "border_soft": "#1F2C4E",
+        "grid": "#5A70AA",
+        "text": "#F4F7FF",
+        "text_sub": "#C2CFEB",
+        "text_muted": "#94A6CF",
+        "accent": "#9A8CFF",
+        "accent_2": "#5EB2FF",
+        "accent_gold": "#F4BE58",
+        "accent_rose": "#E57881",
+        "pill_bg": "#1B2647",
+        "pill_border": "#334678",
+        "pill_text": "#D6E1FC",
+        "badge_bg": "#241E4A",
+        "badge_border": "#6B5AE8",
+        "badge_text": "#D7CEFF",
+        "term_bg": "#090E1C",
+        "term_border": "#26365D",
+        "term_prompt": "#9A8CFF",
+        "term_text": "#D4E0FA",
+        "term_flag": "#F4BE58",
+        "orbit": "#6A7BBF",
+        "ring_a": "#9A8CFF",
+        "ring_b": "#5EB2FF",
+        "ring_c": "#F4BE58",
+        "spec_op": "0.18",
     },
     "light": {
         "bg_a": "#FAF8F4",
         "bg_b": "#F2EDE3",
         "card_bg": "#FAF8F4",
-        "card_bg_2": "#F5F0E6",
+        "card_bg_2": "#F4EFE5",
         "tile_bg": "#EFE9DC",
-        "border": "#DDD4C3",
-        "border_soft": "#E7E0D2",
+        "border": "#D9CFBD",
+        "border_soft": "#E4DCCD",
         "grid": "#8D7F68",
         "text": "#162447",
-        "text_sub": "#435274",
-        "text_muted": "#727E99",
-        "accent": "#284B9E",
-        "accent_2": "#5A49B8",
-        "accent_gold": "#AD7518",
-        "accent_rose": "#B84336",
+        "text_sub": "#324163",
+        "text_muted": "#54607C",
+        "accent": "#244799",
+        "accent_2": "#5443B0",
+        "accent_gold": "#9C6710",
+        "accent_rose": "#B23E31",
         "pill_bg": "#EFEAE0",
-        "pill_border": "#D9CEBC",
-        "pill_text": "#23355F",
-        "badge_bg": "#F7E7E4",
-        "badge_border": "#D4887D",
-        "badge_text": "#A6382B",
+        "pill_border": "#D4C8B4",
+        "pill_text": "#1E3059",
+        "badge_bg": "#F7E6E3",
+        "badge_border": "#CF8075",
+        "badge_text": "#9C3226",
         "term_bg": "#EFEAE0",
-        "term_border": "#D7CCB9",
-        "term_prompt": "#B84336",
-        "term_text": "#1D2F5A",
-        "term_flag": "#284B9E",
-        "orbit": "#7E8BB0",
-        "ring_a": "#284B9E",
-        "ring_b": "#5A49B8",
-        "ring_c": "#B84336",
+        "term_border": "#D4C8B4",
+        "term_prompt": "#B23E31",
+        "term_text": "#1A2B54",
+        "term_flag": "#244799",
+        "orbit": "#7281A8",
+        "ring_a": "#244799",
+        "ring_b": "#5443B0",
+        "ring_c": "#B23E31",
+        "spec_op": "0.65",
     },
 }
+
+
+def surface_defs(mode: str, t: dict[str, str]) -> str:
+    """Visual-craft surface primitives: 1px top specular highlight + subtle xuan-paper grain in light mode."""
+    spec_col = "#FFFFFF"
+    grain = (
+        '<filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">'
+        '<feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="n"/>'
+        '<feColorMatrix type="saturate" values="0" in="n" result="g"/>'
+        '<feComponentTransfer in="g"><feFuncA type="linear" slope="0.028"/></feComponentTransfer>'
+        "</filter>"
+        if mode == "light"
+        else ""
+    )
+    return f'''    <linearGradient id="topSpec" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{spec_col}" stop-opacity="0"/>
+      <stop offset="22%" stop-color="{spec_col}" stop-opacity="{t["spec_op"]}"/>
+      <stop offset="78%" stop-color="{spec_col}" stop-opacity="{t["spec_op"]}"/>
+      <stop offset="100%" stop-color="{spec_col}" stop-opacity="0"/>
+    </linearGradient>
+    {grain}'''
 
 
 def encode_avatar_data_uri(size: int = 260) -> str:
@@ -160,6 +183,7 @@ def render_hero(mode: str, avatar_uri: str) -> str:
     <clipPath id="avatarClip">
       <circle cx="742" cy="134" r="76"/>
     </clipPath>
+{surface_defs(mode, t)}
   </defs>
 
   <style>
@@ -180,6 +204,7 @@ def render_hero(mode: str, avatar_uri: str) -> str:
   <g clip-path="url(#cardClip)">
     <rect x="0" y="0" width="880" height="268" fill="url(#bg)"/>
     <rect x="0" y="0" width="880" height="268" fill="url(#aura)"/>
+    {('<rect x="0" y="0" width="880" height="268" filter="url(#paperGrain)"/>' if mode == 'light' else '')}
     {"".join(grid_lines)}
 
     <!-- Subtle Dipper / Alkaid constellation arc -->
@@ -232,6 +257,7 @@ def render_hero(mode: str, avatar_uri: str) -> str:
   </g>
 
   <rect x="1" y="1" width="878" height="266" rx="18" fill="none" stroke="{t["border"]}" stroke-width="1.2"/>
+  <line x1="20" y1="2" x2="860" y2="2" stroke="url(#topSpec)" stroke-width="1"/>
 </svg>
 '''
 
@@ -246,7 +272,7 @@ def render_alkaid_showcase(mode: str) -> str:
             tx = round(cx + idx * (tw + gap), 1)
             out.append(
                 f'<rect x="{tx}" y="{y}" width="{tw}" height="46" rx="8" fill="{t["tile_bg"]}" stroke="{t["border_soft"]}" stroke-width="1"/>'
-                f'<text x="{tx + tw / 2:.1f}" y="{y + 21}" text-anchor="middle" font-family="{FONT_MONO}" font-size="16" font-weight="700" fill="{t["text"]}">{escape(val)}</text>'
+                f'<text x="{tx + tw / 2:.1f}" y="{y + 21}" text-anchor="middle" font-family="{FONT_MONO}" font-size="16" font-weight="700" style="font-variant-numeric:tabular-nums" fill="{t["text"]}">{escape(val)}</text>'
                 f'<text x="{tx + tw / 2:.1f}" y="{y + 37}" text-anchor="middle" font-family="{FONT_SANS}" font-size="10" fill="{t["text_muted"]}">{escape(lbl)}</text>'
             )
         return "\n  ".join(out)
@@ -271,6 +297,7 @@ def render_alkaid_showcase(mode: str) -> str:
       <stop offset="0%" stop-color="{t["accent_2"]}"/>
       <stop offset="100%" stop-color="{t["accent_gold"]}"/>
     </linearGradient>
+{surface_defs(mode, t)}
   </defs>
 
   <style>
@@ -283,6 +310,7 @@ def render_alkaid_showcase(mode: str) -> str:
 
   <!-- LEFT CARD: ALKAID -->
   <rect x="1" y="26" width="431" height="234" rx="16" fill="url(#cbg)" stroke="{t["border"]}" stroke-width="1.2"/>
+  <line x1="18" y1="27" x2="414" y2="27" stroke="url(#topSpec)" stroke-width="1"/>
   <rect x="21" y="26" width="88" height="3" rx="1.5" fill="url(#accentBarL)"/>
 
   <text x="21" y="60" font-family="{FONT_SANS}" font-size="20" font-weight="800" fill="{t["text"]}">Alkaid</text>
@@ -309,6 +337,7 @@ def render_alkaid_showcase(mode: str) -> str:
 
   <!-- RIGHT CARD: ALKAID UI -->
   <rect x="448" y="26" width="431" height="234" rx="16" fill="url(#cbg)" stroke="{t["border"]}" stroke-width="1.2"/>
+  <line x1="466" y1="27" x2="862" y2="27" stroke="url(#topSpec)" stroke-width="1"/>
   <rect x="468" y="26" width="88" height="3" rx="1.5" fill="url(#accentBarR)"/>
 
   <text x="468" y="60" font-family="{FONT_SANS}" font-size="20" font-weight="800" fill="{t["text"]}">Alkaid UI</text>
@@ -340,7 +369,6 @@ def render_craft_bento(mode: str) -> str:
     t = THEMES[mode]
     cards = [
         (
-            "01",
             "AI-Native Engineering",
             t["accent"],
             [
@@ -351,7 +379,6 @@ def render_craft_bento(mode: str) -> str:
             "ArchUnit · japicmp · Layout Probes",
         ),
         (
-            "02",
             "Indie Game & Worlds",
             t["accent_rose"],
             [
@@ -362,7 +389,6 @@ def render_craft_bento(mode: str) -> str:
             "Target · Steam Next Fest 2027",
         ),
         (
-            "03",
             "Systems & Craft",
             t["accent_gold"],
             [
@@ -370,13 +396,13 @@ def render_craft_bento(mode: str) -> str:
                 "Rust axum · 29-engine modeling graph",
                 "macOS HiDPI & open-source automation",
             ],
-            "Java 25 · Rust · TypeScript · Python",
+            "Edge Lease · Graph · Native macOS",
         ),
     ]
 
     blocks = []
     cw, gap = 282, 16
-    for idx, (num, title, dot_col, lines, foot) in enumerate(cards):
+    for idx, (title, dot_col, lines, foot) in enumerate(cards):
         cx = 1 + idx * (cw + gap)
         body = "\n  ".join(
             f'<text x="{cx + 18}" y="{80 + i * 20}" font-family="{FONT_SANS}" font-size="12" fill="{t["text_sub"]}">· {escape(ln)}</text>'
@@ -384,15 +410,18 @@ def render_craft_bento(mode: str) -> str:
         )
         blocks.append(
             f'<rect x="{cx}" y="26" width="{cw}" height="134" rx="14" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
+            f'<line x1="{cx + 16}" y1="27" x2="{cx + cw - 16}" y2="27" stroke="url(#topSpec)" stroke-width="1"/>'
             f'<circle cx="{cx + 22}" cy="49" r="4" fill="{dot_col}"/>'
             f'<text x="{cx + 34}" y="53" font-family="{FONT_SANS}" font-size="14" font-weight="700" fill="{t["text"]}">{escape(title)}</text>'
-            f'<text x="{cx + cw - 18}" y="53" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" fill="{t["text_muted"]}">{num}</text>'
             f"{body}"
             f'<line x1="{cx + 18}" y1="131" x2="{cx + cw - 18}" y2="131" stroke="{t["border_soft"]}" stroke-width="1"/>'
             f'<text x="{cx + 18}" y="148" font-family="{FONT_MONO}" font-size="10" fill="{t["text_muted"]}">{escape(foot)}</text>'
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="162" viewBox="0 0 880 162" role="img" aria-label="Engineering Craft and Creative Labs">
+  <defs>
+{surface_defs(mode, t)}
+  </defs>
   <text x="2" y="15" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="{t["text_muted"]}">FOCUS AREAS · SYSTEMS, AI GOVERNANCE &amp; INDIE CREATION</text>
   {"".join(blocks)}
 </svg>
