@@ -34,8 +34,16 @@
 
 ---
 
-<sub>
-  <strong>Alkaid (摇光)</strong> &amp; <strong>Alkaid UI (摇光 UI)</strong> are being prepared for public release — clean, white-label, zero-lock-in engineering foundations.
-  &nbsp;·&nbsp;
-  Built with zero third-party SVG widgets; telemetry auto-refreshed daily by GitHub Actions.
-</sub>
+<p align="center">
+  <sub>
+    <a href="https://mtproject.cn">mtproject.cn</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/pulls?q=is%3Apr+author%3AMontyCN+is%3Amerged+is%3Apublic">Public Merged PRs</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/MontyCN?tab=repositories">Repositories</a>
+    &nbsp;·&nbsp;
+    <strong>Alkaid (摇光)</strong> &amp; <strong>Alkaid UI (摇光 UI)</strong> open-sourcing soon
+    &nbsp;·&nbsp;
+    Zero third-party widgets · Daily GitHub Actions telemetry
+  </sub>
+</p>

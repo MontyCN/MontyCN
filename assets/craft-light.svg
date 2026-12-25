@@ -1,19 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="162" viewBox="0 0 880 162" role="img" aria-label="Engineering Craft and Creative Labs">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="176" viewBox="0 0 880 176" role="img" aria-label="Engineering Craft and Creative Labs">
   <defs>
+    <clipPath id="cc0"><rect x="2" y="26" width="281" height="142" rx="14"/></clipPath><clipPath id="cc1"><rect x="299" y="26" width="281" height="142" rx="14"/></clipPath><clipPath id="cc2"><rect x="596" y="26" width="281" height="142" rx="14"/></clipPath>
     <linearGradient id="topSpec" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.65"/>
-      <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0" in="n" result="g"/><feComponentTransfer in="g"><feFuncA type="linear" slope="0.028"/></feComponentTransfer></filter>
+    <filter id="cardShadow" x="-2%" y="-4%" width="104%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#2B2111" flood-opacity="0.06"/>
+    </filter>
+    <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g"><feFuncA type="linear" slope="0.024"/></feComponentTransfer>
+    </filter>
+
   </defs>
   <text x="2" y="15" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#54607C">FOCUS AREAS · SYSTEMS, AI GOVERNANCE &amp; INDIE CREATION</text>
-  <rect x="1" y="26" width="282" height="134" rx="14" fill="#FAF8F4" stroke="#D9CFBD" stroke-width="1.2"/><line x1="17" y1="27" x2="267" y2="27" stroke="url(#topSpec)" stroke-width="1"/><circle cx="23" cy="49" r="4" fill="#244799"/><text x="35" y="53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#162447">AI-Native Engineering</text><text x="19" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Heterogeneous multi-model lanes</text>
-  <text x="19" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Zero-context cross-model blind review</text>
-  <text x="19" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Physical quality &amp; browser layout gates</text><line x1="19" y1="131" x2="265" y2="131" stroke="#E4DCCD" stroke-width="1"/><text x="19" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#54607C">ArchUnit · japicmp · Layout Probes</text><rect x="299" y="26" width="282" height="134" rx="14" fill="#FAF8F4" stroke="#D9CFBD" stroke-width="1.2"/><line x1="315" y1="27" x2="565" y2="27" stroke="url(#topSpec)" stroke-width="1"/><circle cx="321" cy="49" r="4" fill="#B23E31"/><text x="333" y="53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#162447">Indie Game &amp; Worlds</text><text x="317" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Historical strategy single-player</text>
-  <text x="317" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Unity 3D · ink-wash visual direction</text>
-  <text x="317" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Interactive fiction &amp; OOUX discipline</text><line x1="317" y1="131" x2="563" y2="131" stroke="#E4DCCD" stroke-width="1"/><text x="317" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#54607C">Target · Steam Next Fest 2027</text><rect x="597" y="26" width="282" height="134" rx="14" fill="#FAF8F4" stroke="#D9CFBD" stroke-width="1.2"/><line x1="613" y1="27" x2="863" y2="27" stroke="url(#topSpec)" stroke-width="1"/><circle cx="619" cy="49" r="4" fill="#9C6710"/><text x="631" y="53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#162447">Systems &amp; Craft</text><text x="615" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Distributed backend &amp; edge lease sync</text>
-  <text x="615" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· Rust axum · 29-engine modeling graph</text>
-  <text x="615" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#324163">· macOS HiDPI &amp; open-source automation</text><line x1="615" y1="131" x2="861" y2="131" stroke="#E4DCCD" stroke-width="1"/><text x="615" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#54607C">Edge Lease · Graph · Native macOS</text>
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#cc0)">
+      <rect x="2" y="26" width="281" height="142" fill="#FAF8F4"/>
+      <rect x="2" y="26" width="281" height="142" filter="url(#paperGrain)"/>
+    </g>
+    <rect x="2" y="26" width="281" height="142" rx="14" fill="none" stroke="#D8CEBC" stroke-width="1.2"/>
+    <line x1="18" y1="27" x2="267" y2="27" stroke="url(#topSpec)" stroke-width="1"/>
+    <rect x="20" y="40" width="26" height="26" rx="7" fill="#E9EEFA" stroke="#244799" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="27" cy="48" r="2" fill="#244799"/><circle cx="27" cy="58" r="2" fill="#244799"/><path d="M 29 48 L 35 53 L 29 58" fill="none" stroke="#244799" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="38,49.5 41.5,53 38,56.5 34.5,53" fill="none" stroke="#244799" stroke-width="1.5"/>
+    <text x="55" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.2" font-weight="700" fill="#162447">AI-Native Engineering</text>
+    <text x="20" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Heterogeneous multi-model lanes</text>
+    <text x="20" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Zero-context cross-model blind review</text>
+    <text x="20" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Physical quality &amp; browser layout gates</text>
+    <line x1="20" y1="139" x2="265" y2="139" stroke="#E4DCCD" stroke-width="1"/>
+    <text x="20" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#54607C">ArchUnit · japicmp · Layout Probes</text>
+  </g>  <g filter="url(#cardShadow)">
+    <g clip-path="url(#cc1)">
+      <rect x="299" y="26" width="281" height="142" fill="#FAF8F4"/>
+      <rect x="299" y="26" width="281" height="142" filter="url(#paperGrain)"/>
+    </g>
+    <rect x="299" y="26" width="281" height="142" rx="14" fill="none" stroke="#D8CEBC" stroke-width="1.2"/>
+    <line x1="315" y1="27" x2="564" y2="27" stroke="url(#topSpec)" stroke-width="1"/>
+    <rect x="317" y="40" width="26" height="26" rx="7" fill="#F6E6E3" stroke="#B23E31" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="330" cy="53" r="7.2" fill="none" stroke="#B23E31" stroke-width="1.4"/><polygon points="330,47.2 332.2,53 330,58.8 327.8,53" fill="#B23E31" fill-opacity="0.25" stroke="#B23E31" stroke-width="1.2"/><circle cx="330" cy="53" r="1.4" fill="#B23E31"/>
+    <text x="352" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.2" font-weight="700" fill="#162447">Indie Game &amp; Worlds</text>
+    <text x="317" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Historical strategy single-player</text>
+    <text x="317" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Unity 3D · ink-wash visual direction</text>
+    <text x="317" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Interactive fiction &amp; OOUX discipline</text>
+    <line x1="317" y1="139" x2="562" y2="139" stroke="#E4DCCD" stroke-width="1"/>
+    <text x="317" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#54607C">Target · Steam Next Fest 2027</text>
+  </g>  <g filter="url(#cardShadow)">
+    <g clip-path="url(#cc2)">
+      <rect x="596" y="26" width="281" height="142" fill="#FAF8F4"/>
+      <rect x="596" y="26" width="281" height="142" filter="url(#paperGrain)"/>
+    </g>
+    <rect x="596" y="26" width="281" height="142" rx="14" fill="none" stroke="#D8CEBC" stroke-width="1.2"/>
+    <line x1="612" y1="27" x2="861" y2="27" stroke="url(#topSpec)" stroke-width="1"/>
+    <rect x="614" y="40" width="26" height="26" rx="7" fill="#F4ECDB" stroke="#9C6710" stroke-opacity="0.35" stroke-width="1"/>
+    <polygon points="627,46.5 633,50 633,56.5 627,60 621,56.5 621,50" fill="none" stroke="#9C6710" stroke-width="1.4" stroke-linejoin="round"/><line x1="627" y1="46.5" x2="627" y2="53.2" stroke="#9C6710" stroke-width="1.2"/><line x1="633" y1="56.5" x2="627" y2="53.2" stroke="#9C6710" stroke-width="1.2"/><line x1="621" y1="56.5" x2="627" y2="53.2" stroke="#9C6710" stroke-width="1.2"/><circle cx="627" cy="53.2" r="1.8" fill="#9C6710"/>
+    <text x="649" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.2" font-weight="700" fill="#162447">Systems &amp; Craft</text>
+    <text x="614" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Distributed backend &amp; edge lease sync</text>
+    <text x="614" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· Rust axum · 29-engine modeling graph</text>
+    <text x="614" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#314062">· macOS HiDPI &amp; open-source automation</text>
+    <line x1="614" y1="139" x2="859" y2="139" stroke="#E4DCCD" stroke-width="1"/>
+    <text x="614" y="156" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#54607C">Edge Lease · Graph · Native macOS</text>
+  </g>
 </svg>
